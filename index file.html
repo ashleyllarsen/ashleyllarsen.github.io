@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0f">
+  <meta name="description" content="Ashley Larsen — statistics student and aspiring data scientist at Brigham Young University.">
+  <title>Ashley Larsen — Statistics &amp; Data Science</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d0f;
+      --surface: #111719;
+      --surface-raised: #151c1e;
+      --text: #eff2ed;
+      --muted: #98a39f;
+      --line: #293331;
+      --accent: #b7f36b;
+      --blue: #8badff;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --page: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    .wrap { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgb(11 13 15 / 90%); border-bottom: 1px solid rgb(255 255 255 / 7%); backdrop-filter: blur(18px); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: var(--mono); font-size: 13px; letter-spacing: -.04em; white-space: nowrap; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #52634b; border-radius: 8px; color: var(--accent); font-weight: 700; }
+    .brand small { color: var(--muted); font-size: 11px; letter-spacing: .02em; }
+    .nav-links { display: flex; align-items: center; gap: 7px; list-style: none; margin: 0; padding: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link, .projects-trigger { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px; border: 0; border-radius: 8px; color: #c5ceca; background: transparent; font-family: var(--mono); font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
+    .nav-link:hover, .nav-link:focus-visible, .projects-trigger:hover, .projects-trigger:focus-visible, .projects.open .projects-trigger { color: var(--text); background: #ffffff0d; outline: none; }
+    .nav-link.active { color: var(--accent); }
+    .chevron { width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+    .projects.open .chevron { transform: rotate(225deg) translate(-1px, -1px); }
+    .dropdown { position: absolute; top: calc(100% + 12px); left: 0; width: 278px; padding: 8px; background: #141a1c; border: 1px solid #2b3734; border-radius: 12px; box-shadow: 0 18px 55px #0009; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility .18s; }
+    .projects:hover .dropdown, .projects:focus-within .dropdown, .projects.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown a { display: block; padding: 11px 12px; border-radius: 8px; }
+    .dropdown a:hover, .dropdown a:focus-visible { background: #ffffff0a; outline: none; }
+    .dropdown b { display: block; color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+    .dropdown span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .nav-status { color: var(--muted); font-family: var(--mono); font-size: 10px; white-space: nowrap; }
+    .nav-status i { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px #b7f36b88; }
+    .menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
+    .menu-lines, .menu-lines::before, .menu-lines::after { display: block; width: 17px; height: 1px; background: var(--text); position: relative; }
+    .menu-lines::before, .menu-lines::after { content: ""; position: absolute; left: 0; }
+    .menu-lines::before { top: -5px; } .menu-lines::after { top: 5px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .hero { min-height: 560px; display: grid; align-items: center; padding: 86px 0 94px; position: relative; }
+    .hero-grid { display: block; position: relative; }
+    .hero-grid > div { max-width: 790px; }
+    .eyebrow, .section-kicker { color: var(--accent); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(48px, 7vw, 82px); line-height: .99; letter-spacing: -.075em; font-weight: 590; }
+    h1 .accent { color: var(--accent); font-family: var(--mono); font-weight: 400; letter-spacing: -.09em; }
+    .hero-copy { max-width: 650px; margin: 28px 0 0; color: #aeb9b5; font-size: 16px; line-height: 1.85; }
+    .hero-copy strong { color: var(--text); font-weight: 500; }
+
+    .section { padding: 96px 0; border-top: 1px solid #202726; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 38px; }
+    h2 { margin: 8px 0 0; font-size: clamp(32px, 4vw, 47px); line-height: 1.1; letter-spacing: -.06em; font-weight: 540; }
+    .section-note { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; }
+    .project-list { display: grid; gap: 13px; }
+    .project { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 22px; padding: 23px 25px; border: 1px solid var(--line); border-radius: 11px; background: linear-gradient(105deg, #111719, #0e1113); transition: border-color .2s, transform .2s; }
+    .project:hover { border-color: #53634b; transform: translateY(-2px); }
+    .project-number { color: #758079; font: 12px var(--mono); }
+    .project h3 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -.03em; }
+    .project p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .project-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+    .tag { padding: 4px 8px; border: 1px solid #303a36; border-radius: 4px; color: #a6b2aa; font: 10px var(--mono); }
+    .project-arrow { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid #303a36; border-radius: 50%; color: var(--accent); font-size: 16px; }
+    .project-detail { display: grid; grid-template-columns: .8fr 1.2fr; gap: 38px; padding: 28px; margin-top: 13px; background: #101415; border: 1px solid var(--line); border-radius: 11px; scroll-margin-top: 96px; }
+    .project-detail h3 { margin: 7px 0 0; font-size: 21px; letter-spacing: -.04em; font-weight: 500; }
+    .project-detail p { margin: 0; color: #aab4b0; font-size: 13px; line-height: 1.85; }
+    .project-detail .result { margin-top: 12px; color: var(--accent); font: 10px var(--mono); letter-spacing: .05em; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; }
+    .about-lede { font-size: clamp(23px, 3vw, 33px); line-height: 1.4; letter-spacing: -.04em; margin: 0; }
+    .about-lede em { color: var(--accent); font-style: normal; }
+    .about-copy { color: var(--muted); font-size: 13px; line-height: 1.9; margin: 0 0 17px; }
+    .toolset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+    .toolset span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; color: #c1cbc5; font: 10px var(--mono); }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .education-card { padding: 17px; border: 1px solid var(--line); border-radius: 8px; background: #101415; }
+    .education-card b { display: block; color: var(--text); font-size: 12px; font-weight: 500; }
+    .education-card span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .education-card small { display: block; margin-top: 10px; color: var(--accent); font: 10px var(--mono); }
+
+    footer { border-top: 1px solid #202726; padding: 55px 0 25px; background: #0e1113; }
+    .footer-main { display: flex; align-items: end; justify-content: space-between; gap: 28px; padding-bottom: 38px; }
+    .footer-main h2 { font-size: clamp(32px, 5vw, 53px); }
+    .footer-main p { margin: 13px 0 0; color: var(--muted); font-size: 13px; }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 14px 19px; margin-top: 18px; color: #c4cdc8; font: 11px var(--mono); }
+    .contact-details a:hover { color: var(--accent); }
+    .socials { display: flex; gap: 9px; }
+    .socials a { min-width: 104px; padding: 12px 14px; border: 1px solid #34403b; border-radius: 7px; color: #d0d8d3; font: 11px var(--mono); text-align: center; transition: border .2s, color .2s; }
+    .socials a:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 19px; border-top: 1px solid #222a28; color: #6f7b75; font: 10px var(--mono); }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--page), calc(100% - 36px)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; margin-left: auto; }
+      .nav-status { display: none; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 68px; padding: 12px 18px 18px; align-items: stretch; background: #0f1315; border-bottom: 1px solid var(--line); }
+      .nav-links.mobile-open { display: flex; flex-direction: column; }
+      .nav-links > li { width: 100%; }
+      .nav-link, .projects-trigger { width: 100%; justify-content: space-between; padding: 14px; }
+      .dropdown { position: static; display: none; width: 100%; margin: 4px 0 8px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+      .projects.open .dropdown, .projects:hover .dropdown, .projects:focus-within .dropdown { display: block; }
+      .hero { min-height: auto; padding: 75px 0 78px; }
+      .hero-grid > div { max-width: none; }
+      .section { padding: 73px 0; }
+      .section-head { align-items: start; flex-direction: column; margin-bottom: 29px; }
+      .project { grid-template-columns: 33px 1fr auto; gap: 12px; padding: 19px 15px; }
+      .project-detail { grid-template-columns: 1fr; gap: 13px; padding: 21px; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-main { align-items: start; flex-direction: column; }
+      .socials { width: 100%; }
+      .socials a { flex: 1; }
+    }
+    @media (max-width: 430px) {
+      h1 { font-size: 49px; }
+      .hero-copy { font-size: 15px; }
+      .project h3 { font-size: 15px; }
+      .project p { font-size: 12px; }
+      .education { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Ashley Larsen home"><span class="brand-mark">AL</span><span>ashley.larsen <small>/ statistics</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span class="menu-lines"></span></button>
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li class="projects">
+          <button class="projects-trigger" type="button" aria-haspopup="true" aria-expanded="false">Projects <span class="chevron" aria-hidden="true"></span></button>
+          <div class="dropdown" aria-label="Project pages">
+            <a href="Project%206%20-%20Mapping%20the%20Wild.html"><b>Mapping the Wild</b><span>Trail ratings · National parks</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+      <div class="nav-status"><i></i>Building toward data science</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid wrap">
+        <div>
+          <h1>Ashley <span class="accent">Larsen</span></h1>
+          <p class="hero-copy">Statistics student at BYU interested in using data to predict and react to trends in business and medical research.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="section-kicker">Experience / selected work</span><h2>Analysis with a purpose.</h2></div>
+          <p class="section-note">A few ways I’ve used data organization, communication, and collaboration to support people and teams.</p>
+        </div>
+        <div class="project-list">
+          <article class="project"><span class="project-number">01</span><div><h3>Turning volunteer indicators into useful insights</h3><p>Interpreting six monthly indicators to support productivity across a team of 180 volunteers.</p><div class="project-tags"><span class="tag">STATISTICAL THINKING</span><span class="tag">COMMUNICATION</span><span class="tag">COACHING</span></div></div><a class="project-arrow" href="#project-01" aria-label="Read volunteer insights project">↗</a></article>
+          <article class="project"><span class="project-number">02</span><div><h3>Keeping student information organized and reliable</h3><p>Compiling and organizing records for more than 150 students in Excel.</p><div class="project-tags"><span class="tag">EXCEL</span><span class="tag">DATA ORGANIZATION</span><span class="tag">DETAIL</span></div></div><a class="project-arrow" href="#project-02" aria-label="Read student data project">↗</a></article>
+          <article class="project"><span class="project-number">03</span><div><h3>Making department information easier to find</h3><p>Supporting weekly outreach through event content, website updates, and email communications.</p><div class="project-tags"><span class="tag">WORDPRESS</span><span class="tag">BRIGHTSPOT</span><span class="tag">CONTENT</span></div></div><a class="project-arrow" href="#project-03" aria-label="Read department communications project">↗</a></article>
+        </div>
+        <article class="project-detail" id="project-01"><div><span class="section-kicker">Experience 01 / Volunteer service</span><h3>Using indicators to guide practical support.</h3></div><div><p>Reviewed six key indicators each month to help identify patterns in productivity and efficiency among 180 volunteers. Alongside the analysis, coached 20 volunteers in problem-solving and resilience, connecting observations to practical support.</p><p class="result">FOCUS&nbsp; / &nbsp;INTERPRETATION · COACHING · TEAM EFFECTIVENESS</p></div></article>
+        <article class="project-detail" id="project-02"><div><span class="section-kicker">Experience 02 / BYU MMBio</span><h3>Structured records for a busy department.</h3></div><div><p>Compiled and organized personal data for more than 150 students using Excel. Coordinated with professors and staff to support lab stability and keep department information organized.</p><p class="result">FOCUS&nbsp; / &nbsp;ACCURACY · ORGANIZATION · COORDINATION</p></div></article>
+        <article class="project-detail" id="project-03"><div><span class="section-kicker">Experience 03 / Communications</span><h3>Clear, consistent department updates.</h3></div><div><p>Creates weekly advertisements for department events and scholarships, manages website updates, and helps prepare email communications. The work brings together attention to detail and an interest in making useful information easy to access.</p><p class="result">FOCUS&nbsp; / &nbsp;DIGITAL COMMUNICATION · WEBSITE CONTENT</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div><span class="section-kicker">A little about me</span><h2>Curious by nature.<br>Grounded in people.</h2></div>
+        <div>
+          <p class="about-lede">I’m building a foundation in <em>statistical science</em> and looking for thoughtful ways to apply it.</p>
+          <p class="about-copy">I’m pursuing a Bachelor of Science in Statistics, with an emphasis in Statistical Science, at Brigham Young University. My minors in Chemistry and Psychology complement my interest in using evidence with care and context. I’m an active member of BYU’s Statistics Association and Data Science Association.</p>
+          <p class="about-copy">My experience spans student data support, department communications, and volunteer leadership. Across each role, I value clear explanations, reliable organization, and collaboration.</p>
+          <div class="toolset" aria-label="Skills and tools"><span>R</span><span>Stata</span><span>Excel</span><span>PowerPoint</span><span>Word</span><span>Brightspot</span><span>WordPress</span></div>
+          <div class="education">
+            <div class="education-card"><b>Brigham Young University</b><span>B.S. Statistics · Statistical Science</span><span>Minors: Chemistry &amp; Psychology</span><small>EXPECTED AUG 2028</small></div>
+            <div class="education-card"><b>Weber State University</b><span>Associate of Science</span><small>HIGH HONORS · 2023</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-main">
+        <div><h2>Contact information</h2><div class="contact-details"><a href="mailto:ashle117@byu.edu">ashle117@byu.edu</a></div></div>
+        <div class="socials"><a href="https://www.linkedin.com/in/ashley-l-larsen" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub homepage; replace with your profile URL">GitHub ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Ashley Larsen</span><span>Statistics · BYU</span></div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const projects = document.querySelector('.projects');
+    const projectsButton = document.querySelector('.projects-trigger');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      navLinks.classList.toggle('mobile-open', open);
+    });
+    projectsButton.addEventListener('click', () => {
+      const open = projectsButton.getAttribute('aria-expanded') !== 'true';
+      projectsButton.setAttribute('aria-expanded', String(open));
+      projects.classList.toggle('open', open);
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('mobile-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      projects.classList.remove('open');
+      projectsButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.addEventListener('click', event => {
+      if (!projects.contains(event.target)) {
+        projects.classList.remove('open');
+        projectsButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        projects.classList.remove('open');
+        projectsButton.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('mobile-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      }
+    });
+  </script>
+</body>
+</html>
